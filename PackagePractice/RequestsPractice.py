@@ -18,15 +18,16 @@ async def root():
 async def read_item(item_id: int, q: str = None):
     return {"item_id": item_id, "q": q}
 
+# these next two are grouped together to show that order matters. If users/user_id was first it would default to that api route
 @app.get("/users/me")
 async def read_user_me():
     return {"user_id": "the current user"}
-
 
 @app.get("/users/{user_id}")
 async def read_user(user_id: str):
     return {"user_id": user_id}
 
+# This route shows we can use enumerators to make our routes only work with predetermined objects
 @app.get("/models/{model_name}")
 async def get_model(model_name: ModelName):
     if model_name == ModelName.alexnet:
